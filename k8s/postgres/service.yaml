@@ -1,0 +1,26 @@
+apiVersion: v1
+
+kind: Service
+
+metadata:
+
+  name: postgres-service
+
+  namespace: kubeaccess-system
+
+
+spec:
+
+  selector:
+
+    app: postgres
+
+
+  ports:
+
+  - port: 5432
+
+    targetPort: 5432
+
+
+  clusterIP: None
