@@ -24,43 +24,39 @@ A self-service portal for Kubernetes Dashboard access.
 ###########################
 Project Flow 
 ##########################
-✅ Phase 1
----------
-✔ GitHub Repository
-✔ Git Setup
-✔ Python Virtual Environment
-✔ FastAPI Installation
-✔ Project Structure
-✔ Swagger UI
 
-🔄 Phase 2 (Next)
------------------
-⬜ SQLite Database
-⬜ SQLAlchemy
-⬜ User Registration
-⬜ Login
-⬜ JWT Authentication
+git@github.com:sanketaws/kubeaccess-portal.git
 
-Phase 3
---------
-⬜ HTML Login Page
-⬜ Signup Page
-⬜ Dashboard UI
-
-Phase 4
---------
-⬜ Kubernetes API Integration
-⬜ Create ServiceAccount
-⬜ Create RoleBinding
-
-Phase 5
---------
-⬜ Generate Dashboard Token
-
-Phase 6
---------
-⬜ Docker
-
-Phase 7
---------
-⬜ Kubernetes Deployment
+                    User Browser
+                         |
+                         |
+                    Ingress / NodePort
+                         |
+                         |
+              +---------------------+
+              | KubeAccess Portal   |
+              | FastAPI Pod         |
+              +---------------------+
+                         |
+                         |
+                  Kubernetes Service
+                         |
+                         |
+              +---------------------+
+              | PostgreSQL Pod      |
+              | StatefulSet         |
+              +---------------------+
+                         |
+                         |
+                    PVC Storage
+                         |
+                         |
+              +---------------------+
+              | Kubernetes API      |
+              +---------------------+
+                         |
+                         |
+          Create ServiceAccount + RBAC + Token
+                         |
+                         |
+              Kubernetes Dashboard
