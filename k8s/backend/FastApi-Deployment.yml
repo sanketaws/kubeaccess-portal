@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kubeaccess-api
+  namespace: kubeaccess-system
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: kubeaccess-api
+
+  template:
+    metadata:
+      labels:
+        app: kubeaccess-api
+
+    spec:
+      containers:
+      - name: kubeaccess-api
+
+        image: sanketnagares/kubeaccess-api:v1  # <-- replace if your Docker Hub repo is different
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 8000
+
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5

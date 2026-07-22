@@ -80,4 +80,23 @@ Architecture:
     postgres-service:5432
                 |
                 |
-        PostgreSQL Pod              
+        PostgreSQL Pod  
+
+🚀 Phase 3 - Connect FastAPI to PostgreSQL
+
+This is where our application becomes useful.
+
+Current architecture:
+
+                    Browser
+                       │
+                       ▼
+               FastAPI Service
+                       │
+                       ▼
+                 FastAPI Pod
+                       │
+        postgres-service:5432
+                       │
+                       ▼
+                PostgreSQL Pod            

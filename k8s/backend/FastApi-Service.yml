@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: kubeaccess-api
+  namespace: kubeaccess-system
+
+spec:
+  selector:
+    app: kubeaccess-api
+
+  type: NodePort
+
+  ports:
+  - port: 8000
+    targetPort: 8000
+    nodePort: 30080
