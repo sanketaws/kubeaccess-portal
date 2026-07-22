@@ -60,3 +60,24 @@ git@github.com:sanketaws/kubeaccess-portal.git
                          |
                          |
               Kubernetes Dashboard
+
+
+Phase 2: Build FastAPI Backend Container
+
+Now we will create the application that connects to PostgreSQL.
+
+Architecture:
+
+             Browser
+                |
+                |
+          FastAPI Service
+                |
+                |
+          FastAPI Pod
+                |
+                |
+    postgres-service:5432
+                |
+                |
+        PostgreSQL Pod              
